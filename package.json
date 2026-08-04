@@ -3,7 +3,11 @@
   "displayName": "VIGasm Language Support",
   "description": "Syntax highlighting, completions, and hover documentation for VIG assembly.",
   "version": "0.1.0",
-  "publisher": "vig",
+  "publisher": "necrozma",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheBozzz34/vigasm-vscode"
+  },
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
