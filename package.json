@@ -1,0 +1,49 @@
+{
+  "name": "vigasm",
+  "displayName": "VIGasm Language Support",
+  "description": "Syntax highlighting, completions, and hover documentation for VIG assembly.",
+  "version": "0.1.0",
+  "publisher": "vig",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "vig",
+    "vigasm",
+    "assembly"
+  ],
+  "activationEvents": [
+    "onLanguage:vigasm"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "vigasm",
+        "aliases": [
+          "VIGasm",
+          "vigasm"
+        ],
+        "extensions": [
+          ".vigas",
+          ".vigasm"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vigasm",
+        "scopeName": "source.vigasm",
+        "path": "./syntaxes/vigasm.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
