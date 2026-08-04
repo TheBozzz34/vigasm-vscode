@@ -59,6 +59,9 @@
         {
           "match": "\\b(?:(jmp|jmp_zero|jmp_not_zero|call|push|entry)\\s+)([A-Za-z_.$][A-Za-z0-9_.$-]*)",
           "captures": {
+            "1": {
+              "name": "keyword.control.instruction.vigasm"
+            },
             "2": {
               "name": "variable.other.label.vigasm"
             }
@@ -67,6 +70,9 @@
         {
           "match": "\\b(foreign_call\\s+)([A-Za-z_.$][A-Za-z0-9_.$-]*)",
           "captures": {
+            "1": {
+              "name": "keyword.control.instruction.vigasm"
+            },
             "2": {
               "name": "support.function.foreign.vigasm"
             }
@@ -85,7 +91,7 @@
     "instructions": {
       "patterns": [
         {
-          "name": "keyword.operator.instruction.vigasm",
+          "name": "keyword.control.instruction.vigasm",
           "match": "^\\s*\\b(?:halt|push|add|sub|print|dup|pop|swap|mul|div|mod|eq|ne|lt|lte|gt|gte|jmp|jmp_zero|jmp_not_zero|load|store|call|ret|foreign_call|print_string|load_at|store_at|and|or|xor|not|shl|shr_u|rotl|add_wrap|read_i32|read_byte|print_hex|write_byte)\\b"
         }
       ]

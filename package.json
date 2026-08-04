@@ -2,7 +2,7 @@
   "name": "vigasm",
   "displayName": "VIGasm Language Support",
   "description": "Syntax highlighting, completions, and hover documentation for VIG assembly.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "necrozma",
   "repository": {
     "type": "git",

@@ -9,6 +9,7 @@ const {
   parseDocument,
   stripComment
 } = require('../src/language');
+const grammar = require('../syntaxes/vigasm.tmLanguage.json');
 
 test('opcode metadata is complete, ordered, and unique', () => {
   assert.equal(opcodes.length, 40);
@@ -50,4 +51,13 @@ test('completion context follows operand type', () => {
   assert.equal(completionContext('push label').kind, 'label');
   assert.equal(completionContext('push 1 ').kind, 'none');
   assert.equal(completionContext('load ').kind, 'none');
+});
+
+test('opcode grammar uses a visible keyword scope, including operand rules', () => {
+  const instruction = grammar.repository.instructions.patterns[0];
+  const [labelReference, foreignCall] = grammar.repository.labels.patterns.slice(1);
+
+  assert.equal(instruction.name, 'keyword.control.instruction.vigasm');
+  assert.equal(labelReference.captures['1'].name, 'keyword.control.instruction.vigasm');
+  assert.equal(foreignCall.captures['1'].name, 'keyword.control.instruction.vigasm');
 });
